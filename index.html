@@ -4,409 +4,393 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>♡ INVITATIE MAJORAT ♡</title>
+  <title>★ INVITAȚIE LA MAJORAT ★</title>
   <meta name="description"
     content="Cu ocazia împlinirii vârstei de 18 ani, te aștept să ne distrăm împreună.">
+  <meta name="theme-color" content="#0b0b0b">
 
   <!-- Social Media Previews (Open Graph & Twitter) -->
-  <meta property="og:site_name" content="Invitatie Majorat">
-  <meta property="og:title" content="♡ INVITATIE MAJORAT ♡">
+  <meta property="og:site_name" content="Invitație la majorat">
+  <meta property="og:title" content="★ INVITAȚIE LA MAJORAT ★">
   <meta property="og:description"
     content="Cu ocazia împlinirii vârstei de 18 ani, te aștept să ne distrăm împreună.">
-  <meta property="og:image" content="https://whiterafalicu.github.io/Invitatie-majorat/Joanabday%20teaseer4.png?v=1">
+  <meta property="og:image" content="https://whiterafalicu.github.io/Invitatie-majorat/assets/preview.jpg?v=2">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="996">
   <meta property="og:url" content="https://whiterafalicu.github.io/Invitatie-majorat/">
   <meta property="og:type" content="website">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="♡ INVITATIE MAJORAT ♡">
+  <meta name="twitter:title" content="★ INVITAȚIE LA MAJORAT ★">
   <meta name="twitter:description"
     content="Cu ocazia împlinirii vârstei de 18 ani, te aștept să ne distrăm împreună.">
-  <meta name="twitter:image" content="https://whiterafalicu.github.io/Invitatie-majorat/Joanabday%20teaseer4.png?v=1">
+  <meta name="twitter:image" content="https://whiterafalicu.github.io/Invitatie-majorat/assets/preview.jpg?v=2">
 
-  <!-- Modern Fonts -->
+  <link rel="preload" as="image" href="assets/razuire.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Great+Vibes&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary: #b76e79;
-      --secondary: #d4a0a8;
-      --accent: #e8c8cc;
-      --bg: #fdf4f5;
-      --font-main: 'Montserrat', sans-serif;
-      --font-display: 'Great Vibes', cursive;
+      --ink: #0b0b0b;
+      --paper: #f7f7f7;
+      --silver: #b9b9b9;
+      /* The card always fits the screen, leaving room for the two lines of text */
+      --card: min(88vw, 460px, calc((100vh - 150px) * 0.8034));
+    }
+
+    @supports (height: 100dvh) {
+      :root {
+        --card: min(88vw, 460px, calc((100dvh - 150px) * 0.8034));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     html,
     body {
       margin: 0;
-      padding: 0;
       height: 100%;
-      width: 100%;
       overflow: hidden;
-      font-family: var(--font-main);
-      background: var(--bg);
-      color: var(--primary);
-      cursor: crosshair;
-    }
-
-    /* Soft Pink Watercolor Background */
-    body::before {
-      content: "";
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(244, 167, 185, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 85% 30%, rgba(248, 200, 210, 0.4) 0%, transparent 40%),
-        radial-gradient(circle at 70% 85%, rgba(244, 167, 185, 0.3) 0%, transparent 45%),
-        radial-gradient(circle at 25% 75%, rgba(252, 228, 232, 0.6) 0%, transparent 50%),
-        linear-gradient(135deg, #fff8f9 0%, #fce8ec 100%);
-      z-index: -1;
+      overscroll-behavior: none;
+      font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+      background: var(--ink) url("assets/fundal.webp") center / cover no-repeat;
+      color: var(--paper);
     }
 
     .wrapper {
-      width: 100vw;
+      position: relative;
+      z-index: 1;
       height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      position: relative;
-      z-index: 1;
-      gap: 30px;
-      perspective: 1000px;
+      gap: 18px;
     }
 
-    .fancy-hint {
-      font-family: var(--font-main);
-      font-weight: 600;
-      font-size: 12px;
-      letter-spacing: 0.4em;
-      opacity: 0.8;
+    /* Line of text between two rules, like the dividers on the invitation */
+    .line {
+      width: var(--card);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      min-height: 30px;
+      font-size: clamp(15px, calc(var(--card) * 0.05), 21px);
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      text-align: center;
-      color: var(--primary);
-      animation: pulse 2s ease-in-out infinite;
-      text-shadow: 0 1px 8px rgba(183, 110, 121, 0.25);
+      white-space: nowrap;
+      text-shadow: 2px 3px 0 #000;
     }
 
-    @keyframes pulse {
-
-      0%,
-      100% {
-        opacity: 0.4;
-        transform: scale(0.98);
-      }
-
-      50% {
-        opacity: 0.8;
-        transform: scale(1);
-      }
-    }
-
-    .container {
-      position: relative;
-      width: 85vw;
-      max-width: 380px;
-      border-radius: 20px;
-      padding: 8px;
-      background: rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(183, 110, 121, 0.25);
-      box-shadow:
-        0 20px 50px rgba(183, 110, 121, 0.25),
-        inset 0 0 20px rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(20px);
-      transition: transform 0.3s ease;
-    }
-
-    .container:active {
-      transform: scale(0.99);
-    }
-
-    .image-wrapper {
-      position: relative;
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 4 / 5;
-      /* Matches most portrait invitations */
-    }
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: saturate(1.05);
-    }
-
-    canvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-      touch-action: none;
+    .line::before,
+    .line::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: var(--paper);
     }
 
     .final-text {
-      font-family: var(--font-display);
-      font-weight: 400;
-      font-size: 32px;
-      letter-spacing: 0.05em;
-      color: var(--primary);
       opacity: 0;
-      transform: translateY(20px);
-      transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
-      text-shadow: 0 1px 12px rgba(183, 110, 121, 0.35);
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
     }
 
-    .final-text.show {
+    .revealed .final-text {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
 
-    /* Custom Scrollbar for better UX if content overflows */
-    ::-webkit-scrollbar {
-      width: 0;
+    .hint {
+      transition: opacity 0.6s ease;
+    }
+
+    .revealed .hint {
+      opacity: 0;
+    }
+
+    .card {
+      position: relative;
+      width: var(--card);
+      aspect-ratio: 1320 / 1643;
+      background: var(--ink);
+      outline: 2px solid var(--paper);
+      outline-offset: 5px;
+      box-shadow: 0 0 0 5px var(--ink), 0 0 0 11px var(--ink), 0 24px 60px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      /* Hidden until the scratch layer is painted, so the details never flash */
+      visibility: hidden;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .ready .card img {
+      visibility: visible;
+    }
+
+    /* Sits exactly over the information area of the artwork */
+    canvas#scratch {
+      position: absolute;
+      left: 10.623%;
+      top: 35.811%;
+      width: 78.754%;
+      height: 48.507%;
+      cursor: crosshair;
+      touch-action: none;
+      transition: opacity 0.9s ease;
+    }
+
+    canvas#scratch:focus-visible {
+      outline: 3px solid var(--paper);
+    }
+
+    .revealed canvas#scratch {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Disco balls hanging beside the card, only where there is room for them */
+    .ball {
+      display: none;
+      position: absolute;
+      top: 0;
+      width: var(--d);
+      height: calc(var(--drop) + var(--d));
+      transform-origin: 50% 0;
+      animation: sway var(--t) ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .ball::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 2px;
+      height: calc(var(--drop) + 4px);
+      margin-left: -1px;
+      background: linear-gradient(90deg, #111, #9a9a9a, #111);
+    }
+
+    .ball img {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8));
+    }
+
+    @media (min-width: 900px) and (min-height: 520px) {
+      .ball {
+        display: block;
+      }
+    }
+
+    @keyframes sway {
+      from {
+        transform: rotate(-1.4deg);
+      }
+
+      to {
+        transform: rotate(1.4deg);
+      }
+    }
+
+    .confetti {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .ball {
+        animation: none;
+      }
+
+      * {
+        transition-duration: 0.01s !important;
+      }
     }
   </style>
-
-
 </head>
 
 <body>
 
-  <div class="wrapper">
-    <div class="fancy-hint">💗 ZGÂRIE PENTRU SURPRIZĂ 💗</div>
-
-    <div class="container">
-      <div class="image-wrapper">
-        <img src="Joanabday.png?v=1" alt="invitație">
-        <canvas id="scratch"></canvas>
-      </div>
-    </div>
-
-
-    <div class="final-text" id="finalMessage">♡ Ne vedem acolo ♡</div>
+  <div aria-hidden="true">
+    <div class="ball" style="--d:clamp(130px,14vw,230px);--drop:24vh;--t:4.2s;left:7vw"><img src="assets/glob-1.webp" alt=""></div>
+    <div class="ball" style="--d:clamp(60px,6vw,100px);--drop:11vh;--t:3.1s;left:23vw"><img src="assets/glob-3.webp" alt=""></div>
+    <div class="ball" style="--d:clamp(110px,11vw,180px);--drop:44vh;--t:4.8s;right:6vw"><img src="assets/glob-4.webp" alt=""></div>
+    <div class="ball" style="--d:clamp(70px,7vw,115px);--drop:15vh;--t:3.5s;right:20vw"><img src="assets/glob-1.webp" alt=""></div>
   </div>
 
+  <main class="wrapper">
+    <p class="line hint">★ Zgârie pentru surpriză ★</p>
+
+    <div class="card">
+      <img id="invite" src="assets/invitatie.webp" width="1320" height="1643"
+        alt="Te invit la majorat. Data: 24 ianuarie, ora 20:00, Pensiunea Dinogetia Garvăn. Dress code: elegant. Cu sau fără partener. Aștept confirmare până pe 12 ianuarie.">
+      <canvas id="scratch" tabindex="0" role="button"
+        aria-label="Zgârie pentru a vedea detaliile sau apasă Enter"></canvas>
+    </div>
+
+    <p class="line final-text" id="finalMessage" aria-live="polite">★ Ne vedem acolo ★</p>
+  </main>
+
   <script>
-    const canvas=document.getElementById('scratch');
-    const ctx=canvas.getContext('2d', { willReadFrequently: true });
-    const img=document.querySelector('img');
-    const message=document.getElementById('finalMessage');
-    const container=document.querySelector('.image-wrapper');
+    const REVEAL_AT = 0.5;   // share of the panel to scratch before it opens by itself
+    const BRUSH = 0.075;      // brush radius, as a share of the panel width
 
-    let isDrawing=false;
-    let revealed=false;
-    let scratchData=null; // To store scratch state on resize
+    const root = document.documentElement;
+    const canvas = document.getElementById('scratch');
+    const ctx = canvas.getContext('2d');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // --- SCRATCH LAYER INITIALIZATION ---
-    function initScratchLayer() {
-      const rect=container.getBoundingClientRect();
-      canvas.width=rect.width;
-      canvas.height=rect.height;
+    // The canvas keeps the artwork's own resolution, so rotating the phone
+    // or hiding the address bar never resets what was already scratched.
+    const COLS = 26, ROWS = 20;
+    const scratched = new Set();
+    let last = null;
+    let revealed = false;
 
-      // Create Metallic Noise Texture
-      const tempCanvas=document.createElement('canvas');
-      const tCtx=tempCanvas.getContext('2d');
-      tempCanvas.width=128;
-      tempCanvas.height=128;
-
-      const imageData=tCtx.createImageData(128, 128);
-      for (let i=0; i<imageData.data.length; i+=4) {
-        const v=185+Math.random()*45;
-        imageData.data[i]=v;         // R
-        imageData.data[i+1]=v*0.93;  // G — slight rose tint
-        imageData.data[i+2]=v*0.95;  // B
-        imageData.data[i+3]=255;     // A
-      }
-      tCtx.putImageData(imageData, 0, 0);
-
-      const pattern=ctx.createPattern(tempCanvas, 'repeat');
-      ctx.globalCompositeOperation='source-over';
-      ctx.fillStyle=pattern;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Add a soft rose-gold sheen
-      const sheen=ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      sheen.addColorStop(0, 'rgba(255, 235, 240, 0.35)');
-      sheen.addColorStop(0.5, 'rgba(216, 160, 170, 0.3)');
-      sheen.addColorStop(1, 'rgba(255, 235, 240, 0.35)');
-      ctx.fillStyle=sheen;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Add some "scratches" or grain
-      ctx.strokeStyle='rgba(255,255,255,0.35)';
-      for (let i=0; i<20; i++) {
-        ctx.beginPath();
-        ctx.moveTo(Math.random()*canvas.width, Math.random()*canvas.height);
-        ctx.lineTo(Math.random()*canvas.width, Math.random()*canvas.height);
-        ctx.stroke();
-      }
-
-      ctx.globalCompositeOperation='destination-out';
-    }
-
-    function handleResize() {
-      if (revealed) return;
-      // Simple way: re-init. Better way: save state.
-      // For now, re-init is safer to keep it looking good on mobile rotate
-      initScratchLayer();
-    }
-
-    window.addEventListener('resize', handleResize);
-    img.onload=initScratchLayer;
-    if (img.complete) initScratchLayer();
-
-    // --- INTERACTION ---
-    const startDrawing=() => isDrawing=true;
-    const stopDrawing=() => {
-      isDrawing=false;
-      checkReveal();
+    const cover = new Image();
+    cover.onload = () => {
+      canvas.width = cover.naturalWidth;
+      canvas.height = cover.naturalHeight;
+      ctx.drawImage(cover, 0, 0);
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = ctx.lineJoin = 'round';
+      root.classList.add('ready');
     };
+    // If the scratch layer can't load, guests still get the details
+    cover.onerror = () => { root.classList.add('ready'); reveal(); };
+    cover.src = 'assets/razuire.webp';
 
-    canvas.addEventListener('pointerdown', startDrawing);
-    window.addEventListener('pointerup', stopDrawing);
+    function point(e) {
+      const r = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) / r.width * canvas.width,
+        y: (e.clientY - r.top) / r.height * canvas.height
+      };
+    }
 
-    canvas.addEventListener('pointermove', (e) => {
-      if (!isDrawing||revealed) return;
-
-      const rect=canvas.getBoundingClientRect();
-      const x=e.clientX-rect.left;
-      const y=e.clientY-rect.top;
-
+    function scratch(a, b) {
+      const radius = canvas.width * BRUSH;
+      ctx.lineWidth = radius * 2;
       ctx.beginPath();
-      ctx.arc(x, y, 30, 0, Math.PI*2);
-      ctx.fill();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x + 0.01, b.y);
+      ctx.stroke();
+
+      const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (radius / 2)) || 1;
+      const cw = canvas.width / COLS, ch = canvas.height / ROWS;
+      for (let s = 0; s <= steps; s++) {
+        const x = a.x + (b.x - a.x) * s / steps, y = a.y + (b.y - a.y) * s / steps;
+        for (let c = 0; c < COLS; c++) {
+          for (let r = 0; r < ROWS; r++) {
+            if (Math.hypot((c + 0.5) * cw - x, (r + 0.5) * ch - y) < radius) scratched.add(r * COLS + c);
+          }
+        }
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (revealed || !canvas.width || !e.isPrimary) return;
+      canvas.setPointerCapture(e.pointerId);
+      last = point(e);
+      scratch(last, last);
     });
 
-    // --- REVEAL LOGIC ---
-    function checkReveal() {
+    canvas.addEventListener('pointermove', (e) => {
+      if (!last || revealed || !e.isPrimary) return;
+      const p = point(e);
+      scratch(last, p);
+      last = p;
+    });
+
+    const stop = () => {
+      if (!last) return;
+      last = null;
+      if (scratched.size / (COLS * ROWS) > REVEAL_AT) reveal();
+    };
+    canvas.addEventListener('pointerup', stop);
+    canvas.addEventListener('pointercancel', stop);
+
+    canvas.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); }
+    });
+
+    function reveal() {
       if (revealed) return;
-
-      const imageData=ctx.getImageData(0, 0, canvas.width, canvas.height);
-      let transparentPixels=0;
-      const step=20; // Optimization: check every 20th pixel
-
-      for (let i=3; i<imageData.data.length; i+=4*step) {
-        if (imageData.data[i]===0) transparentPixels++;
-      }
-
-      const totalSampled=(imageData.data.length/4)/step;
-      if (transparentPixels/totalSampled>0.45) {
-        revealEverything();
-      }
+      revealed = true;
+      root.classList.add('revealed');
+      setTimeout(() => canvas.remove(), 1000);
+      if (!calm) setTimeout(celebrate, 350);
     }
 
-    function revealEverything() {
-      revealed=true;
-      canvas.style.transition='opacity 1.5s ease';
-      canvas.style.opacity='0';
-      setTimeout(() => {
-        canvas.remove();
-        message.classList.add('show');
-        launchCelebration();
-      }, 500);
+    // Mirror tiles falling off the disco balls
+    function celebrate() {
+      const c = document.createElement('canvas');
+      c.className = 'confetti';
+      document.body.appendChild(c);
+      const p = c.getContext('2d');
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const W = innerWidth, H = innerHeight;
+      c.width = W * dpr;
+      c.height = H * dpr;
+      p.scale(dpr, dpr);
+
+      const tiles = Array.from({ length: 130 }, () => {
+        const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 9;
+        return {
+          x: W / 2, y: H * 0.45, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4,
+          size: 5 + Math.random() * 8, spin: Math.random() * 6, rate: 0.06 + Math.random() * 0.14,
+          turn: Math.random() * 6, life: 1, decay: 0.005 + Math.random() * 0.006
+        };
+      });
+
+      let before = performance.now();
+      (function frame(now) {
+        const dt = Math.min((now - before) / 16.7, 3) || 1;
+        before = now;
+        p.clearRect(0, 0, W, H);
+        let alive = false;
+        for (const t of tiles) {
+          t.x += t.vx * dt; t.y += t.vy * dt; t.vy += 0.14 * dt; t.vx *= 0.99;
+          t.spin += t.rate * dt; t.turn += t.rate * 0.5 * dt; t.life -= t.decay * dt;
+          if (t.life <= 0 || t.y > H + 20) continue;
+          alive = true;
+          const flip = Math.cos(t.spin);           // flat mirror turning in the light
+          const light = Math.round(60 + 195 * Math.pow(Math.abs(flip), 3));
+          p.save();
+          p.translate(t.x, t.y);
+          p.rotate(t.turn);
+          p.scale(1, Math.max(0.12, Math.abs(flip)));
+          p.globalAlpha = Math.min(1, t.life * 3);
+          p.fillStyle = `rgb(${light},${light},${light})`;
+          p.fillRect(-t.size / 2, -t.size / 2, t.size, t.size);
+          p.strokeStyle = '#0b0b0b';
+          p.strokeRect(-t.size / 2, -t.size / 2, t.size, t.size);
+          p.restore();
+        }
+        if (alive) requestAnimationFrame(frame); else c.remove();
+      })(before);
     }
-
-    // --- CELEBRATION (STAR PARTICLES) ---
-    function launchCelebration() {
-      const duration=3*1000;
-      const end=Date.now()+duration;
-
-      const particleCanvas=document.createElement('canvas');
-      particleCanvas.style.position='fixed';
-      particleCanvas.style.top='0';
-      particleCanvas.style.left='0';
-      particleCanvas.style.width='100vw';
-      particleCanvas.style.height='100vh';
-      particleCanvas.style.pointerEvents='none';
-      particleCanvas.style.zIndex='100';
-      document.body.appendChild(particleCanvas);
-
-      const pCtx=particleCanvas.getContext('2d');
-      let width, height;
-
-      function resizeParticles() {
-        width=particleCanvas.width=window.innerWidth;
-        height=particleCanvas.height=window.innerHeight;
-      }
-      window.addEventListener('resize', resizeParticles);
-      resizeParticles();
-
-      class Particle {
-        constructor() {
-          this.reset();
-        }
-        reset() {
-          this.x=width/2;
-          this.y=height/2;
-          const angle=Math.random()*Math.PI*2;
-          const velocity=2+Math.random()*8;
-          this.vx=Math.cos(angle)*velocity;
-          this.vy=Math.sin(angle)*velocity;
-          this.size=2+Math.random()*4;
-          this.life=1;
-          this.decay=0.01+Math.random()*0.02;
-          const palette=[
-            [244, 167, 185], // pink
-            [183, 110, 121], // rose gold
-            [255, 255, 255], // diamond white
-            [230, 230, 235]  // silver
-          ];
-          const [r, g, b]=palette[Math.floor(Math.random()*palette.length)];
-          this.color=`rgba(${r}, ${g}, ${b}, ${0.5+Math.random()*0.5})`;
-        }
-        update() {
-          this.x+=this.vx;
-          this.y+=this.vy;
-          this.vy+=0.1; // gravity
-          this.life-=this.decay;
-          if (this.life<=0) this.reset();
-        }
-        draw() {
-          pCtx.fillStyle=this.color;
-          pCtx.save();
-          pCtx.translate(this.x, this.y);
-          pCtx.rotate(Date.now()*0.01);
-          // Draw a small "sparkle"
-          pCtx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
-          pCtx.restore();
-        }
-      }
-
-      const particles=Array.from({ length: 100 }, () => new Particle());
-
-      function frame() {
-        pCtx.clearRect(0, 0, width, height);
-        particles.forEach(p => {
-          p.update();
-          p.draw();
-        });
-        if (Date.now()<end) {
-          requestAnimationFrame(frame);
-        } else {
-          particleCanvas.remove();
-        }
-      }
-      frame();
-    }
-
-    // Prevent default scrolling on mobile while scratching
-    document.body.addEventListener('touchstart', (e) => {
-      if (e.target===canvas) e.preventDefault();
-    }, { passive: false });
-    document.body.addEventListener('touchmove', (e) => {
-      if (e.target===canvas) e.preventDefault();
-    }, { passive: false });
-
   </script>
 
 </body>
